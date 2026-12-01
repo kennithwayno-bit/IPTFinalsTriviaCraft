@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark">
+
+    <!-- Interactive Ambient Flyers View (Bees, Butterflies, Clouds, Fireflies) -->
+    <com.triviacraft.app.ui.views.AmbientFlyersView
+        android:id="@+id/ambientFlyersView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+    <!-- Main Content Container -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <com.triviacraft.app.ui.views.PixelLogoTileView
+            android:id="@+id/logoTile"
+            android:layout_width="112dp"
+            android:layout_height="112dp"
+            android:layout_marginTop="40dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:fontFamily="@font/press_start_2p"
+            android:text="TRIVIA"
+            android:textColor="@color/gold"
+            android:textSize="32sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="@font/press_start_2p"
+            android:text="CRAFT"
+            android:textColor="@color/bright_green"
+            android:textSize="32sp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:fontFamily="@font/press_start_2p"
+            android:text="PIXEL-PERFECT TRIVIA BATTLES"
+            android:textColor="@color/body_text"
+            android:textSize="10sp" />
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/btnStart"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:background="@drawable/bg_btn_green"
+            android:fontFamily="@font/press_start_2p"
+            android:text="START"
+            android:textColor="@color/white"
+            android:textSize="16sp" />
+
+        <Button
+            android:id="@+id/btnSettings"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginBottom="24dp"
+            android:background="@drawable/bg_btn_gray"
+            android:fontFamily="@font/press_start_2p"
+            android:text="SETTINGS"
+            android:textColor="@color/white"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <!-- Bottom Rising Hills View -->
+    <com.triviacraft.app.ui.views.PixelHillsView
+        android:layout_width="match_parent"
+        android:layout_height="64dp"
+        android:layout_alignParentBottom="true" />
+
+    <!-- 2D Particle Overlay View -->
+    <com.triviacraft.app.ui.views.ParticleOverlayView
+        android:id="@+id/particleOverlay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+</RelativeLayout>

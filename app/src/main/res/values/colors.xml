@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg_dark">#1E1E2A</color>
+    <color name="card_bg">#2B2B36</color>
+    <color name="card_quiz">#3A3A46</color>
+    <color name="input_bg">#101015</color>
+    <color name="body_text">#D8D8E0</color>
+    <color name="grass_green">#4F9A32</color>
+    <color name="dirt_brown">#7A5230</color>
+    <color name="btn_green">#3F7D2A</color>
+    <color name="bright_green">#6CC24A</color>
+    <color name="gold">#F5C542</color>
+    <color name="dark_on_gold">#1B1B1F</color>
+    <color name="gray_btn">#6B6B73</color>
+    <color name="neutral_btn">#4A4A56</color>
+    <color name="red_delete">#B3332A</color>
+    <color name="red_alert">#D9472F</color>
+    <color name="blue_accent">#2F6DB5</color>
+    <color name="purple_accent">#7A3FB5</color>
+    <color name="orange_accent">#E08A1E</color>
+    <color name="medium_gold">#E0A21E</color>
+    <color name="pixel_black">#000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="btn_green_shadow">#264C19</color>
+    <color name="gray_btn_shadow">#424248</color>
+    <color name="gold_shadow">#9E7B26</color>
+    <color name="red_btn_shadow">#6C1E18</color>
+    <color name="blue_btn_shadow">#1B3E69</color>
+    <color name="neutral_btn_shadow">#282830</color>
+    <color name="overlay_dim">#B8000000</color>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 1. Outer 4dp solid black outline -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#000000" />
+        </shape>
+    </item>
+    <!-- 2. Colored 6dp top accent strip -->
+    <item android:left="4dp" android:top="4dp" android:right="4dp" android:bottom="4dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#4F9A32" />
+        </shape>
+    </item>
+    <!-- 3. Dark #2B2B36 card interior starting 10dp from top (4dp border + 6dp accent) -->
+    <item android:left="4dp" android:top="10dp" android:right="4dp" android:bottom="4dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#2B2B36" />
+        </shape>
+    </item>
+</layer-list>

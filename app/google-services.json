@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "910969718188",
+    "project_id": "iptfinalsproject",
+    "storage_bucket": "iptfinalsproject.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:910969718188:android:b73866d92d84821f1d6609",
+        "android_client_info": {
+          "package_name": "com.example.iptfinalstriviacraft"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBzgNjdrraJoi2DhGVnESF2aFZI167Ji0Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:910969718188:android:148b64dd5343a1ba1d6609",
+        "android_client_info": {
+          "package_name": "com.triviacraft.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBzgNjdrraJoi2DhGVnESF2aFZI167Ji0Y"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

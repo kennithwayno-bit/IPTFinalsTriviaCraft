@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark"
+    android:orientation="vertical">
+
+    <com.triviacraft.app.ui.views.PixelHeaderStripView
+        android:id="@+id/headerStrip"
+        android:layout_width="match_parent"
+        android:layout_height="52dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/press_start_2p"
+            android:text="CHOOSE MODE"
+            android:textColor="@color/gold"
+            android:textSize="20sp" />
+
+        <TextView
+            android:id="@+id/tvDeckSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:fontFamily="@font/vt323"
+            android:text="Web Dev Basics (5 Questions)"
+            android:textColor="@color/body_text"
+            android:textSize="18sp" />
+
+        <!-- NORMAL MODE -->
+        <LinearLayout
+            android:id="@+id/cardModeNormal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:background="@drawable/bg_mode_selected"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/press_start_2p"
+                android:text="NORMAL"
+                android:textColor="@color/bright_green"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/vt323"
+                android:text="1x Score multiplier · Low-time hints enabled"
+                android:textColor="@color/body_text"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <!-- MEDIUM MODE -->
+        <LinearLayout
+            android:id="@+id/cardModeMedium"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card_green"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/press_start_2p"
+                android:text="MEDIUM"
+                android:textColor="@color/medium_gold"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/vt323"
+                android:text="2x Score multiplier · 1 hint per deck"
+                android:textColor="@color/body_text"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <!-- HARD MODE -->
+        <LinearLayout
+            android:id="@+id/cardModeHard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_card_green"
+            android:orientation="vertical"
+            android:padding="14dp">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/press_start_2p"
+                android:text="HARD"
+                android:textColor="@color/red_delete"
+                android:textSize="14sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/vt323"
+                android:text="3x Score multiplier · NO HINTS allowed"
+                android:textColor="@color/body_text"
+                android:textSize="16sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/btnPlaySelectedMode"
+            android:layout_width="match_parent"
+            android:layout_height="52dp"
+            android:background="@drawable/bg_btn_green"
+            android:fontFamily="@font/press_start_2p"
+            android:text="PLAY NORMAL"
+            android:textColor="@color/white"
+            android:textSize="14sp" />
+
+        <Button
+            android:id="@+id/btnBack"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_btn_gray"
+            android:fontFamily="@font/press_start_2p"
+            android:text="&lt; BACK"
+            android:textColor="@color/white"
+            android:textSize="12sp" />
+    </LinearLayout>
+</LinearLayout>

@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg_dark"
+    android:orientation="vertical">
+
+    <com.triviacraft.app.ui.views.PixelHeaderStripView
+        android:id="@+id/headerStrip"
+        android:layout_width="match_parent"
+        android:layout_height="52dp" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="@font/press_start_2p"
+            android:text="PROJECT DOCS"
+            android:textColor="@color/gold"
+            android:textSize="18sp" />
+
+        <!-- 6 Interactive Horizontal Tabs -->
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:scrollbars="none">
+
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/tabStructure"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:background="@drawable/bg_btn_green"
+                    android:fontFamily="@font/press_start_2p"
+                    android:text="STRUCTURE"
+                    android:textColor="@color/white"
+                    android:textSize="9sp" />
+
+                <Button
+                    android:id="@+id/tabFirestore"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_btn_neutral"
+                    android:fontFamily="@font/press_start_2p"
+                    android:text="FIRESTORE"
+                    android:textColor="@color/white"
+                    android:textSize="9sp" />
+
+                <Button
+                    android:id="@+id/tabFeatures"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_btn_neutral"
+                    android:fontFamily="@font/press_start_2p"
+                    android:text="FEATURES"
+                    android:textColor="@color/white"
+                    android:textSize="9sp" />
+
+                <Button
+                    android:id="@+id/tabLifecycle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_btn_neutral"
+                    android:fontFamily="@font/press_start_2p"
+                    android:text="LIFECYCLE"
+                    android:textColor="@color/white"
+                    android:textSize="9sp" />
+
+                <Button
+                    android:id="@+id/tabAuthFlow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_btn_neutral"
+                    android:fontFamily="@font/press_start_2p"
+                    android:text="AUTH FLOW"
+                    android:textColor="@color/white"
+                    android:textSize="9sp" />
+
+                <Button
+                    android:id="@+id/tabDataFlow"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="6dp"
+                    android:background="@drawable/bg_btn_neutral"
+                    android:fontFamily="@font/press_start_2p"
+                    android:text="DATA FLOW"
+                    android:textColor="@color/white"
+                    android:textSize="9sp" />
+            </LinearLayout>
+        </HorizontalScrollView>
+
+        <!-- Tab Content Card -->
+        <ScrollView
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_card_quiz"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:id="@+id/tvDocSectionTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/press_start_2p"
+                    android:text="1. PROJECT STRUCTURE"
+                    android:textColor="@color/gold"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvDocSectionBody"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:fontFamily="@font/vt323"
+                    android:text="Full Java Android Studio directory tree &amp; package roles..."
+                    android:textColor="@color/body_text"
+                    android:textSize="18sp" />
+            </LinearLayout>
+        </ScrollView>
+
+        <Button
+            android:id="@+id/btnBack"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_btn_gray"
+            android:fontFamily="@font/press_start_2p"
+            android:text="&lt; BACK"
+            android:textColor="@color/white"
+            android:textSize="12sp" />
+    </LinearLayout>
+</LinearLayout>

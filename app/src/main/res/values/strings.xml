@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TriviaCraft</string>
+    <string name="start_trivia">TRIVIA</string>
+    <string name="start_craft">CRAFT</string>
+    <string name="start_tagline">PIXEL-PERFECT TRIVIA BATTLES</string>
+    <string name="btn_start">START</string>
+    <string name="btn_settings">SETTINGS</string>
+    <string name="btn_login">LOG IN</string>
+    <string name="btn_create_account">CREATE ACCOUNT</string>
+    <string name="btn_reset_password">RESET PASSWORD</string>
+    <string name="btn_forgot_password">Forgot password?</string>
+    <string name="btn_back">&lt; BACK</string>
+    <string name="btn_profile">PROFILE</string>
+    <string name="btn_log_out">LOG OUT</string>
+    <string name="btn_create_deck">+ CREATE DECK</string>
+    <string name="btn_save_deck">SAVE DECK</string>
+    <string name="btn_add_question">+ ADD QUESTION</string>
+    <string name="btn_save_question">SAVE QUESTION</string>
+    <string name="btn_cancel">CANCEL</string>
+    <string name="btn_delete">DELETE</string>
+    <string name="btn_play">PLAY</string>
+    <string name="btn_edit">EDIT</string>
+</resources>
