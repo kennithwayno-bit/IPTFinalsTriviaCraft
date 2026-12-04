@@ -37,6 +37,7 @@ public class ChooseModeActivity extends BaseAuthActivity {
             Intent intent = new Intent(this, QuizActivity.class);
             intent.putExtra("EXTRA_DECK", deck);
             intent.putExtra("EXTRA_MODE", selectedMode);
+            intent.putExtra("DIFFICULTY_MODE", selectedMode);
             startActivity(intent);
             finish();
         });

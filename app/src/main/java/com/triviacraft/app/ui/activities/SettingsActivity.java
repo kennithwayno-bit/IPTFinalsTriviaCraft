@@ -28,9 +28,6 @@ public class SettingsActivity extends BaseAuthActivity {
 
         PixelSoundEngine soundEngine = PixelSoundEngine.getInstance(this);
 
-        binding.toggleSfx.setChecked(soundEngine.isSfxEnabled());
-        binding.toggleSfx.setOnCheckedChangeListener((toggle, isChecked) -> soundEngine.setSfxEnabled(isChecked));
-
         binding.btnTimer10.setOnClickListener(v -> setTimer(10, binding.btnTimer10));
         binding.btnTimer15.setOnClickListener(v -> setTimer(15, binding.btnTimer15));
         binding.btnTimer20.setOnClickListener(v -> setTimer(20, binding.btnTimer20));
@@ -60,11 +57,6 @@ public class SettingsActivity extends BaseAuthActivity {
         binding.btnViewProfileNav.setOnClickListener(v -> {
             soundEngine.playClick();
             startActivity(new Intent(this, ProfileActivity.class));
-        });
-
-        binding.btnLogoNav.setOnClickListener(v -> {
-            soundEngine.playClick();
-            startActivity(new Intent(this, LogoActivity.class));
         });
 
         binding.btnLogout.setOnClickListener(v -> {

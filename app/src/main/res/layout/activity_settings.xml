@@ -49,50 +49,11 @@
                     android:textSize="20sp" />
             </LinearLayout>
 
-            <!-- AUDIO CARD -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:background="@drawable/bg_card_green"
-                android:orientation="vertical"
-                android:padding="14dp">
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:fontFamily="@font/press_start_2p"
-                    android:text="AUDIO"
-                    android:textColor="@color/gold"
-                    android:textSize="12sp" />
-
-                <RelativeLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="12dp">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_centerVertical="true"
-                        android:fontFamily="@font/vt323"
-                        android:text="Sound Effects (SFX)"
-                        android:textColor="@color/white"
-                        android:textSize="18sp" />
-
-                    <com.triviacraft.app.ui.views.PixelToggleView
-                        android:id="@+id/toggleSfx"
-                        android:layout_width="88dp"
-                        android:layout_height="44dp"
-                        android:layout_alignParentEnd="true" />
-                </RelativeLayout>
-            </LinearLayout>
-
             <!-- GAMEPLAY CARD -->
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="16dp"
                 android:background="@drawable/bg_card_gold"
                 android:orientation="vertical"
                 android:padding="14dp">
@@ -292,35 +253,16 @@
                     android:textColor="@color/bright_green"
                     android:textSize="8sp" />
 
-                <LinearLayout
+                <Button
+                    android:id="@+id/btnViewProfileNav"
                     android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
+                    android:layout_height="44dp"
                     android:layout_marginTop="12dp"
-                    android:orientation="horizontal">
-
-                    <Button
-                        android:id="@+id/btnViewProfileNav"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="40dp"
-                        android:background="@drawable/bg_btn_blue"
-                        android:fontFamily="@font/press_start_2p"
-                        android:text="VIEW PROFILE"
-                        android:textColor="@color/white"
-                        android:textSize="9sp" />
-
-                    <Button
-                        android:id="@+id/btnLogoNav"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_height="40dp"
-                        android:layout_marginStart="6dp"
-                        android:background="@drawable/bg_btn_gold"
-                        android:fontFamily="@font/press_start_2p"
-                        android:text="BRAND LOGO"
-                        android:textColor="@color/dark_on_gold"
-                        android:textSize="9sp" />
-                </LinearLayout>
+                    android:background="@drawable/bg_btn_blue"
+                    android:fontFamily="@font/press_start_2p"
+                    android:text="VIEW PROFILE"
+                    android:textColor="@color/white"
+                    android:textSize="11sp" />
 
                 <Button
                     android:id="@+id/btnLogout"

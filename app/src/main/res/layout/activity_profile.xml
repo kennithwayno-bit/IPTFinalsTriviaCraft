@@ -87,8 +87,10 @@
                                 android:layout_width="0dp"
                                 android:layout_weight="1"
                                 android:layout_height="36dp"
+                                android:autofillHints="name"
                                 android:background="@drawable/bg_input_pixel"
                                 android:fontFamily="@font/vt323"
+                                android:importantForAutofill="yes"
                                 android:inputType="textPersonName"
                                 android:paddingHorizontal="8dp"
                                 android:textColor="@color/white"
@@ -273,10 +275,21 @@
 
             <!-- Action Buttons -->
             <Button
-                android:id="@+id/btnSettingsNav"
+                android:id="@+id/btnClearHistory"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_marginTop="20dp"
+                android:background="@drawable/bg_btn_red"
+                android:fontFamily="@font/press_start_2p"
+                android:text="CLEAR HISTORY &amp; STATS"
+                android:textColor="@color/white"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btnSettingsNav"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="10dp"
                 android:background="@drawable/bg_btn_gray"
                 android:fontFamily="@font/press_start_2p"
                 android:text="SETTINGS"

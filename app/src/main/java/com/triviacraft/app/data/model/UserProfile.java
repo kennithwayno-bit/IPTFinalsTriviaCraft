@@ -1,5 +1,8 @@
 package com.triviacraft.app.data.model;
 
+import com.google.firebase.firestore.IgnoreExtraProperties;
+
+@IgnoreExtraProperties
 public class UserProfile {
     private String uid;
     private String displayName;
@@ -12,7 +15,7 @@ public class UserProfile {
     private int totalQuestions;
 
     public UserProfile() {
-        // Required empty constructor for Firestore
+        // Required empty constructor for Firebase
         this.level = 1;
         this.xp = 0;
         this.totalGames = 0;
@@ -37,11 +40,28 @@ public class UserProfile {
     public String getEmail() { return email; }
     public void setEmail(String email) { this.email = email; }
 
-    public int getLevel() { return level; }
+    public int getLevel() {
+        if (this.xp < 0 || this.xp > 50000) {
+            this.xp = 0;
+        }
+        return (this.xp / 100) + 1;
+    }
     public void setLevel(int level) { this.level = level; }
 
-    public int getXp() { return xp; }
-    public void setXp(int xp) { this.xp = xp; }
+    public int getXp() {
+        if (this.xp < 0 || this.xp > 50000) {
+            this.xp = 0;
+        }
+        return xp;
+    }
+    public void setXp(int xp) {
+        if (xp < 0 || xp > 50000) {
+            this.xp = 0;
+        } else {
+            this.xp = xp;
+        }
+        this.level = (this.xp / 100) + 1;
+    }
 
     public int getTotalGames() { return totalGames; }
     public void setTotalGames(int totalGames) { this.totalGames = totalGames; }
@@ -56,7 +76,10 @@ public class UserProfile {
     public void setTotalQuestions(int totalQuestions) { this.totalQuestions = totalQuestions; }
 
     public int getAccuracyPercent() {
-        if (totalQuestions == 0) return 0;
-        return (int) Math.round(((double) correctAnswers / totalQuestions) * 100.0);
+        if (totalQuestions <= 0) return 0;
+        int pct = (correctAnswers * 100) / totalQuestions;
+        if (pct < 0) return 0;
+        if (pct > 100) return 100;
+        return pct;
     }
 }

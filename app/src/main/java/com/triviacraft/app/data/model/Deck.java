@@ -1,9 +1,12 @@
 package com.triviacraft.app.data.model;
 
+import com.google.firebase.firestore.IgnoreExtraProperties;
+
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
 
+@IgnoreExtraProperties
 public class Deck implements Serializable {
     private String id;
     private String title;

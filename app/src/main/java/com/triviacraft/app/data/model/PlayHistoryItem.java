@@ -1,5 +1,8 @@
 package com.triviacraft.app.data.model;
 
+import com.google.firebase.firestore.IgnoreExtraProperties;
+
+@IgnoreExtraProperties
 public class PlayHistoryItem {
     private String historyId;
     private String deckTitle;

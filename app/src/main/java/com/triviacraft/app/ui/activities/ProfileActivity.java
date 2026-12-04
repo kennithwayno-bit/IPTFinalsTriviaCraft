@@ -1,5 +1,6 @@
 package com.triviacraft.app.ui.activities;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
@@ -18,7 +19,7 @@ import com.triviacraft.app.ui.adapters.PlayHistoryAdapter;
 
 import java.util.List;
 
-public class ProfileActivity extends BaseAuthActivity {
+public class ProfileActivity extends BaseAuthActivity implements PlayHistoryAdapter.OnHistoryDeleteListener {
 
     private ActivityProfileBinding binding;
     private PlayHistoryAdapter historyAdapter;
@@ -47,6 +48,11 @@ public class ProfileActivity extends BaseAuthActivity {
 
         binding.btnSaveName.setOnClickListener(v -> saveNewName());
 
+        binding.btnClearHistory.setOnClickListener(v -> {
+            PixelSoundEngine.getInstance(this).playClick();
+            showClearHistoryConfirmationDialog();
+        });
+
         binding.btnSettingsNav.setOnClickListener(v -> {
             PixelSoundEngine.getInstance(this).playClick();
             startActivity(new Intent(this, SettingsActivity.class));
@@ -64,9 +70,60 @@ public class ProfileActivity extends BaseAuthActivity {
     }
 
     private void setupRecyclerView() {
-        historyAdapter = new PlayHistoryAdapter();
+        historyAdapter = new PlayHistoryAdapter(this);
         binding.rvPlayHistory.setLayoutManager(new LinearLayoutManager(this));
         binding.rvPlayHistory.setAdapter(historyAdapter);
+    }
+
+    private void showClearHistoryConfirmationDialog() {
+        new AlertDialog.Builder(this)
+                .setTitle("Clear History & Stats")
+                .setMessage("Are you sure you want to clear all play history and reset your stats and XP?")
+                .setPositiveButton("Clear", (dialog, which) -> {
+                    FirebaseUser user = authRepository.getCurrentUser();
+                    if (user != null) {
+                        String uid = user.getUid();
+                        firestoreRepository.clearPlayHistory(uid, null);
+                        firestoreRepository.listenToUserProfile(uid, new FirestoreRepository.UserProfileCallback() {
+                            @Override
+                            public void onProfileLoaded(UserProfile profile) {
+                                if (profile != null) {
+                                    profile.setLevel(1);
+                                    profile.setXp(0);
+                                    profile.setTotalGames(0);
+                                    profile.setBestScore(0);
+                                    profile.setCorrectAnswers(0);
+                                    profile.setTotalQuestions(0);
+                                    firestoreRepository.saveUserProfile(profile, null);
+                                    showToast("History and stats reset!");
+                                }
+                            }
+
+                            @Override
+                            public void onError(String message) {}
+                        });
+                    }
+                })
+                .setNegativeButton("Cancel", null)
+                .show();
+    }
+
+    @Override
+    public void onDeleteHistoryItem(PlayHistoryItem item) {
+        FirebaseUser user = authRepository.getCurrentUser();
+        if (user != null && item.getHistoryId() != null) {
+            firestoreRepository.deletePlayHistoryItem(user.getUid(), item.getHistoryId(), new FirestoreRepository.ActionCallback() {
+                @Override
+                public void onSuccess() {
+                    showToast("History item deleted");
+                }
+
+                @Override
+                public void onFailure(String message) {
+                    showToast("Failed to delete: " + message);
+                }
+            });
+        }
     }
 
     private void saveNewName() {

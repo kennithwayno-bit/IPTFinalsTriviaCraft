@@ -1,6 +1,7 @@
 {
   "project_info": {
     "project_number": "910969718188",
+    "firebase_url": "https://iptfinalsproject-default-rtdb.firebaseio.com",
     "project_id": "iptfinalsproject",
     "storage_bucket": "iptfinalsproject.firebasestorage.app"
   },

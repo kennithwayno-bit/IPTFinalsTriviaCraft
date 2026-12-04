@@ -1,7 +1,10 @@
 package com.triviacraft.app.data.model;
 
+import com.google.firebase.firestore.IgnoreExtraProperties;
+
 import java.io.Serializable;
 
+@IgnoreExtraProperties
 public class Question implements Serializable {
     private String id;
     private String questionText;

@@ -18,16 +18,15 @@ public class QuizActivity extends BaseAuthActivity {
     private ActivityQuizBinding binding;
     private Deck deck;
     private String modeName = "NORMAL";
-    private int modeMultiplier = 1;
 
     private List<Question> questions;
     private int currentQuestionIndex = 0;
-    private int currentScore = 0;
+    private int currentScore = 0; // 1 point per correct answer
     private int currentStreak = 0;
     private int bestStreak = 0;
 
     private CountDownTimer timer;
-    private final int timerSeconds = 15;
+    private int timerSeconds = 60; // Default Normal = 60s
     private boolean isAnswered = false;
     private boolean hintShownThisQuestion = false;
 
@@ -40,12 +39,21 @@ public class QuizActivity extends BaseAuthActivity {
         if (getIntent().hasExtra("EXTRA_DECK")) {
             deck = (Deck) getIntent().getSerializableExtra("EXTRA_DECK");
         }
-        if (getIntent().hasExtra("EXTRA_MODE")) {
+        if (getIntent().hasExtra("DIFFICULTY_MODE")) {
+            modeName = getIntent().getStringExtra("DIFFICULTY_MODE");
+        } else if (getIntent().hasExtra("EXTRA_MODE")) {
             modeName = getIntent().getStringExtra("EXTRA_MODE");
         }
+        if (modeName == null) modeName = "NORMAL";
 
-        if ("MEDIUM".equalsIgnoreCase(modeName)) modeMultiplier = 2;
-        else if ("HARD".equalsIgnoreCase(modeName)) modeMultiplier = 3;
+        // Set countdown timer duration by difficulty mode: NORMAL=60s, MEDIUM=30s, HARD=20s
+        if ("MEDIUM".equalsIgnoreCase(modeName)) {
+            timerSeconds = 30;
+        } else if ("HARD".equalsIgnoreCase(modeName)) {
+            timerSeconds = 20;
+        } else {
+            timerSeconds = 60; // NORMAL
+        }
 
         if (deck != null && deck.getQuestions() != null) {
             questions = deck.getQuestions();
@@ -54,6 +62,8 @@ public class QuizActivity extends BaseAuthActivity {
         setupOptionListeners();
 
         binding.btnNextQuestion.setOnClickListener(v -> {
+            if (timer != null) timer.cancel();
+            PixelSoundEngine.stopAll();
             PixelSoundEngine.getInstance(this).playClick();
             currentQuestionIndex++;
             if (currentQuestionIndex < questions.size()) {
@@ -76,7 +86,7 @@ public class QuizActivity extends BaseAuthActivity {
         hintShownThisQuestion = false;
         Question q = questions.get(currentQuestionIndex);
 
-        binding.tvQuestionProgress.setText("QUESTION " + (currentQuestionIndex + 1) + "/" + questions.size());
+        binding.tvQuestionProgress.setText("QUESTION " + (currentQuestionIndex + 1) + "/" + questions.size() + " (" + modeName.toUpperCase() + ")");
         binding.tvCurrentScore.setText("SCORE: " + currentScore);
         binding.tvQuestionText.setText(q.getQuestionText());
 
@@ -169,11 +179,11 @@ public class QuizActivity extends BaseAuthActivity {
         boolean isCorrect = selected.equalsIgnoreCase(q.getCorrectAnswer());
 
         if (isCorrect) {
-            currentScore += (10 * modeMultiplier);
+            currentScore += 1; // +1 point per correct answer
             currentStreak++;
             if (currentStreak > bestStreak) bestStreak = currentStreak;
             PixelSoundEngine.getInstance(this).playCorrect();
-            binding.tvFeedbackBanner.setText("CORRECT! +" + (10 * modeMultiplier) + " PTS");
+            binding.tvFeedbackBanner.setText("CORRECT! +1 PT");
             binding.tvFeedbackBanner.setTextColor(getColor(R.color.bright_green));
         } else {
             currentStreak = 0;
@@ -228,19 +238,30 @@ public class QuizActivity extends BaseAuthActivity {
     }
 
     private void finishQuiz() {
+        if (timer != null) timer.cancel();
+        PixelSoundEngine.stopAll();
         Intent intent = new Intent(this, ResultsActivity.class);
         intent.putExtra("EXTRA_DECK", deck);
         intent.putExtra("EXTRA_SCORE", currentScore);
         intent.putExtra("EXTRA_TOTAL", questions.size());
         intent.putExtra("EXTRA_MODE", modeName);
+        intent.putExtra("DIFFICULTY_MODE", modeName);
         intent.putExtra("EXTRA_STREAK", bestStreak);
         startActivity(intent);
         finish();
     }
 
     @Override
+    protected void onPause() {
+        super.onPause();
+        if (timer != null) timer.cancel();
+        PixelSoundEngine.stopAll();
+    }
+
+    @Override
     protected void onDestroy() {
         super.onDestroy();
         if (timer != null) timer.cancel();
+        PixelSoundEngine.stopAll();
     }
 }

@@ -20,10 +20,14 @@ public class ResultsActivity extends BaseAuthActivity {
     private int totalQuestions = 5;
     private String modeName = "NORMAL";
     private int bestStreak = 0;
+    private boolean hasPlayedSound = false;
+    private boolean hasSavedResult = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        PixelSoundEngine.stopAll();
+
         binding = ActivityResultsBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
@@ -48,29 +52,53 @@ public class ResultsActivity extends BaseAuthActivity {
             deck.setBestScore(score);
             binding.tvNewHighScoreBadge.setVisibility(View.VISIBLE);
             binding.particleOverlay.triggerConfettiShower();
-            PixelSoundEngine.getInstance(this).playVictory();
+            if (!hasPlayedSound) {
+                hasPlayedSound = true;
+                PixelSoundEngine.getInstance(this).playVictory();
+            }
         } else {
-            PixelSoundEngine.getInstance(this).playCorrect();
+            if (!hasPlayedSound) {
+                hasPlayedSound = true;
+                PixelSoundEngine.getInstance(this).playCorrect();
+            }
         }
 
-        saveRoundToFirestore(xpEarned, isNewBest);
+        if (!hasSavedResult) {
+            hasSavedResult = true;
+            saveRoundToFirestore(xpEarned, isNewBest);
+        }
 
         binding.btnPlayAgain.setOnClickListener(v -> {
+            PixelSoundEngine.stopAll();
             PixelSoundEngine.getInstance(this).playClick();
             Intent intent = new Intent(this, QuizActivity.class);
             intent.putExtra("EXTRA_DECK", deck);
             intent.putExtra("EXTRA_MODE", modeName);
+            intent.putExtra("DIFFICULTY_MODE", modeName);
             startActivity(intent);
             finish();
         });
 
         binding.btnMyDecksNav.setOnClickListener(v -> {
+            PixelSoundEngine.stopAll();
             PixelSoundEngine.getInstance(this).playClick();
             Intent intent = new Intent(this, MyDecksActivity.class);
             intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
             startActivity(intent);
             finish();
         });
+    }
+
+    @Override
+    protected void onPause() {
+        super.onPause();
+        PixelSoundEngine.stopAll();
+    }
+
+    @Override
+    protected void onDestroy() {
+        super.onDestroy();
+        PixelSoundEngine.stopAll();
     }
 
     private void saveRoundToFirestore(int xpEarned, boolean isNewBest) {
@@ -94,19 +122,14 @@ public class ResultsActivity extends BaseAuthActivity {
         );
         firestoreRepository.addPlayHistory(uid, historyItem, null);
 
-        // 3. Update User Profile XP & Stats
-        firestoreRepository.listenToUserProfile(uid, new FirestoreRepository.UserProfileCallback() {
+        // 3. Update User Profile XP & Stats using single-value read to avoid infinite loop
+        firestoreRepository.getUserProfileOnce(uid, new FirestoreRepository.UserProfileCallback() {
             @Override
             public void onProfileLoaded(UserProfile profile) {
                 if (profile == null) profile = new UserProfile(uid, "Player", currentUser.getEmail());
 
                 int newXp = profile.getXp() + xpEarned;
-                int newLevel = 1 + (newXp / 100);
-
-                if (newLevel > profile.getLevel()) {
-                    PixelSoundEngine.getInstance(ResultsActivity.this).playLevelUp();
-                    showToast("LEVEL UP! Reached Level " + newLevel + "!");
-                }
+                int newLevel = (newXp / 100) + 1;
 
                 profile.setXp(newXp);
                 profile.setLevel(newLevel);
